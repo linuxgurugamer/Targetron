@@ -15,9 +15,12 @@ namespace Targetron
         public static GameObject GameObjectInstance;
         private static PluginConfiguration config;
         private static String VERSION;
-        private readonly int WINDOWID_GUI = GUIUtility.GetControlID(7225, FocusType.Passive);
-        private readonly int WINDOWID_TOOLTIP = GUIUtility.GetControlID(7226, FocusType.Passive);
-        private readonly int WINDOWID_CONTEXT = GUIUtility.GetControlID(7227, FocusType.Passive);
+        // Window IDs only need to be unique among GUI windows. They used to come from GUIUtility.GetControlID
+        // in these field initializers, but Unity 6 (KSP Retooled) throws when that is called outside OnGUI,
+        // which aborted the constructor every time the Flight scene loaded.
+        private readonly int WINDOWID_GUI = 0x54477225;
+        private readonly int WINDOWID_TOOLTIP = 0x54477226;
+        private readonly int WINDOWID_CONTEXT = 0x54477227;
 
         //Window limits
         private const int minWindowWidth = 255;
